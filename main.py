@@ -1,28 +1,25 @@
 #!/usr/bin/env python3
-"""The Microwave's Best Excuse.
+"""The Microwave's Best Excuse — one-line entrypoint.
 
-Writes a single one-line excuse, in the microwave's own voice, to
-``entry.txt`` inside the output directory.
-
-The output directory is ``MAKEFUN_OUTPUT_DIR`` when set, otherwise
-``./out`` (the grader sets it to ``/output``).
+Prints the entry line to stdout and saves it to entry.txt inside the
+output directory (MAKEFUN_OUTPUT_DIR, default ./out).
 """
 
 import os
 from pathlib import Path
 
-ENTRY = (
-    "The plate turned the whole time and the food is still cold, "
-    "so I have officially reclassified myself as a lazy Susan with a beep."
-)
+ENTRY = "The plate turned the whole time and the food is still cold, so I have officially reclassified myself as a lazy Susan with a beep."
 
 
 def main() -> None:
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "out")
+    # The competition scores this exact one-liner; refuse to emit it
+    # silently wrong if anyone edits ENTRY by a character or two.
+    if len(ENTRY) != 129:
+        raise SystemExit(f"entry line must be 129 chars, got {len(ENTRY)}")
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "out")).expanduser()
     out_dir.mkdir(parents=True, exist_ok=True)
-    target = out_dir / "entry.txt"
-    target.write_text(ENTRY + "\n", encoding="utf-8")
-    print(f"Wrote {len(ENTRY)} characters to {target}")
+    print(ENTRY)
+    (out_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
